@@ -1,33 +1,42 @@
-# Automated Warehouse PLC Control Simulation
+# Automated Warehouse PLC Control Simulation (GX Works3 & Factory I/O)
 
-PLC control simulation for the built-in Warehouse scene in Factory I/O using GX Works3 and MX OPC communication.
+PLC Ladder Logic control simulation for the **Factory I/O Automated Warehouse** scene using **Mitsubishi PLC (GX Works3)** and **MX OPC Server** (`1000 ms` read/write cycle).
 
-## Technologies
-
-- Factory I/O
-- GX Works3
-- Mitsubishi PLC
-- MX OPC Server
-- Ladder Logic
+**Video Demo:** [YouTube Demo](https://youtu.be/8thByQM86zI)
 
 ## System Architecture
 
-Factory I/O Warehouse Scene ↔ MX OPC Server ↔ GX Works3 / Mitsubishi PLC
+```text
+Factory I/O (Warehouse Scene) ◄──► MX OPC Server (1000 ms) ◄──► Mitsubishi PLC (GX Works3 Ladder Logic)
+```
 
-## Project Scope
+## Implemented Scope
 
-- Programmed PLC logic for the Factory I/O Warehouse model
-- Configured MX OPC tags for Factory I/O communication
-- Mapped Factory I/O sensors and actuators to PLC X/Y/D devices
-- Implemented warehouse sequence control using Ladder Logic
+- **Conveyor & Stacker Crane Control:** Automated load/unload sequencing, X/Z axis positioning sensors, and rack-bin handling.
+- **Safety Interlocks & Alarms:** Emergency Stop (`X0`), Stop/Start (`X1`/`X2`), Home/Reset (`X3`), and status indicator lamps.
+- **OPC Tag Integration:** Full signal mapping between Factory I/O I/O tags and GX Works3 devices (`X0–XA`, `Y0+`) documented in [`docs/io_mapping.md`](docs/io_mapping.md).
+
+## Screenshots
+
+| Factory I/O Warehouse Scene | GX Works3 Ladder Logic |
+| :---: | :---: |
+| ![Factory IO Warehouse](images/Factory%20IO%20Warehouse.png) | ![GX Works3 Ladder](images/gxworks3_ladder.png) |
+
+| MX OPC Server | Device Mapping |
+| :---: | :---: |
+| ![MX OPC](images/MXOPC.png) | ![Device Mapping](images/Device%20Mapping.png) |
 
 ## Repository Structure
 
 ```text
-docs/               I/O mapping documentation
-images/             Project screenshots
-gxworks3_project/   GX Works3 PLC project
+├── docs/io_mapping.md                        # Complete PLC <-> Factory I/O tag table
+├── factoryio_scene/Automated Warehouse.factoryio
+├── gxworks3_project/warehouse.gx3            # Mitsubishi GX Works3 Ladder project
+└── images/                                   # Simulation & configuration screenshots
 ```
-## Demo Video
 
-Watch demo video: https://youtu.be/8thByQM86zI
+## How to Run
+
+1. Open `gxworks3_project/warehouse.gx3` in **GX Works3** and start the PLC Simulator.
+2. Configure **MX OPC Server** with the device tags listed in [`docs/io_mapping.md`](docs/io_mapping.md).
+3. Open `factoryio_scene/Automated Warehouse.factoryio` in **Factory I/O**, connect the OPC driver, and switch to **Run** mode.
